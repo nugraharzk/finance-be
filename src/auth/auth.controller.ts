@@ -4,6 +4,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guards/jwt.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { AuthenticatedUser } from './types/jwt-payload.interface';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -22,7 +23,7 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Post('refresh')
-  async refresh(@CurrentUser() user: any, @Body() body: { refreshToken: string }) {
+  async refresh(@CurrentUser() user: AuthenticatedUser, @Body() body: { refreshToken: string }) {
     return this.svc.refresh(user.sub, body.refreshToken);
   }
 }

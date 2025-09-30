@@ -4,6 +4,7 @@ import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConfigService } from '@nestjs/config';
+import { JwtPayload } from './types/jwt-payload.interface';
 
 @Injectable()
 export class AuthService {
@@ -35,7 +36,7 @@ export class AuthService {
     return { accessToken: access, refreshToken: refresh };
   }
 
-  private async signRefresh(payload: any) {
+  private async signRefresh(payload: JwtPayload) {
     const secret = this.cfg.get<string>('JWT_REFRESH_SECRET');
     const ttl = Number(this.cfg.get('JWT_REFRESH_TTL') || 2592000);
     const token = await this.jwt.signAsync(payload, { secret, expiresIn: ttl });
